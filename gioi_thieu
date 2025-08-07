@@ -1,0 +1,52 @@
+### Giới thiệu về game Stardust Symphony
+
+**Stardust Symphony** là một trò chơi bắn súng không gian được phát triển bằng Pygame, mang đến trải nghiệm hành động nhanh, đầy màu sắc và hấp dẫn. Người chơi điều khiển một con tàu vũ trụ, chiến đấu với các ngôi sao (stars), thiên thạch (meteors), và boss mạnh mẽ trong một không gian lấp lánh ánh sao. Trò chơi kết hợp đồ họa đẹp mắt, âm thanh sống động, và cơ chế gameplay thú vị, phù hợp cho những ai yêu thích thể loại shoot 'em up.
+
+### Đặc điểm nổi bật
+
+1. **Lối chơi**:
+   - **Điều khiển tàu vũ trụ**: Người chơi sử dụng các phím W, A, S, D hoặc mũi tên để di chuyển tàu vũ trụ, tránh chướng ngại vật và tấn công kẻ thù.
+   - **Bắn súng**: Nhấn phím **Space** để bắn đạn thường, tiêu diệt các ngôi sao để ghi điểm. Mỗi ngôi sao nhỏ cho 1 điểm, ngôi sao lớn cho 10 điểm.
+   - **Chế độ đặc biệt (phân thân)**: Nhấn phím **S** để kích hoạt chế độ bắn ba phát (triple shot), tăng sức mạnh tấn công trong 30 giây, nhưng tốn một lượt sử dụng đặc biệt (`special_uses`). Lượt sử dụng được tặng mỗi khi đạt mốc 50, 100, 150 điểm, và bị trừ khi kích hoạt chế độ này.
+   - **Boss chiến**: Cứ mỗi 100, 200, 300 điểm, một boss xuất hiện với sức mạnh lớn, cần bắn trúng 5 lần để tiêu diệt và nhận 20 điểm. Va chạm với boss sẽ dẫn đến game over.
+   - **Thiên thạch**: Thiên thạch xuất hiện ngẫu nhiên, nếu bắn trúng sẽ bị trừ 1 điểm.
+
+2. **Cơ chế điểm số và tái sinh**:
+   - Điểm số được hiển thị trên màn hình, tăng khi tiêu diệt ngôi sao hoặc boss, giảm khi bắn trúng thiên thạch.
+   - Khi game over (va chạm với boss), người chơi có thể nhấn **R** để khởi động lại, đặt lại tàu, điểm số, và các đối tượng trong game.
+
+3. **Đồ họa và âm thanh**:
+   - **Đồ họa**: Nền không gian lấmainp lánh với các ngôi sao chuyển động và hiệu ứng ánh sáng động. Tàu vũ trụ, ngôi sao, thiên thạch, và boss sử dụng hình ảnh minh họa sống động, được tối ưu hóa với kích thước phù hợp (tàu: 90x90px, thiên thạch: 40x40px, boss: 100x100px).
+   - **Âm thanh**: Nhạc nền không gian (background-music-224633.wav) tạo không khí huyền bí, kết hợp với hiệu ứng âm thanh khi bắn (shoot-1-81135.wav) và nổ (explosion-42132.wav). Các tệp âm thanh được tắt trên nền tảng Emscripten để đảm bảo tương thích.
+
+4. **Cơ chế kỹ thuật**:
+   - **FPS**: Chạy mượt mà ở 60 khung hình/giây.
+   - **Hỗ trợ đa nền tảng**: Tương thích với các hệ điều hành thông thường và Emscripten (cho trình duyệt), với điều chỉnh để đảm bảo hoạt động tốt khi không tải được hình ảnh hoặc âm thanh.
+   - **Asyncio**: Sử dụng vòng lặp bất đồng bộ để quản lý cập nhật game, đảm bảo hiệu suất ổn định.
+
+5. **Tính năng đặc biệt**:
+   - **Hệ thống milestone**:
+     - Mỗi 50 điểm (50, 100, 150, ...), người chơi nhận thêm một lượt sử dụng chế độ đặc biệt, kèm thông báo "Special Use Gained!" trên màn hình trong 2 giây.
+     - Mỗi 100 điểm (100, 200, 300, ...), một boss được triệu hồi, tăng độ thử thách.
+   - **Hiệu ứng trực quan**: Ngôi sao xoay ngẫu nhiên, boss nhấp nháy khi bị trúng đạn, và hiệu ứng nổ khi boss còn ít máu (HP ≤ 2).
+
+### Cách chơi
+- **Mục tiêu**: Tiêu diệt càng nhiều ngôi sao càng tốt để ghi điểm, tránh hoặc bắn thiên thạch, và đánh bại boss mà không để va chạm.
+- **Điều khiển**:
+  - **Di chuyển**: W/A/S/D hoặc phím mũi tên.
+  - **Bắn**: Space.
+  - **Chế độ đặc biệt**: S (khi có lượt sử dụng).
+  - **Khởi động lại**: R (khi game over).
+- **Chiến lược**: Quản lý số lượt sử dụng đặc biệt một cách khôn ngoan, tránh bắn thiên thạch để không mất điểm, và cẩn thận khi đối mặt với boss.
+
+### Yêu cầu hệ thống
+- **Thư viện**: Python, Pygame, asyncio, numpy.
+- **Tệp tài nguyên**: Hình ảnh nền, tàu vũ trụ, ngôi sao, thiên thạch, boss, và các tệp âm thanh (nằm trong thư mục `assets`).
+- **Nền tảng**: Chạy trên Windows, macOS, Linux, hoặc trình duyệt (qua Emscripten).
+
+### Điểm độc đáo
+- **Cân bằng độ khó**: Sự kết hợp giữa ngôi sao nhỏ/lớn, thiên thạch, và boss định kỳ tạo ra nhịp độ gameplay tăng dần.
+- **Phản hồi trực quan**: Thông báo khi nhận lượt sử dụng đặc biệt và hiệu ứng hình ảnh (nhấp nháy, nổ) làm tăng tính nhập vai.
+- **Tùy chỉnh linh hoạt**: Chế độ đặc biệt và hệ thống milestone khuyến khích người chơi chiến đấu lâu dài để đạt các mốc điểm cao.
+
+**Stardust Symphony** là một trò chơi lý tưởng cho những ai yêu thích thể loại bắn súng không gian với nhịp độ nhanh, đồ họa đẹp, và cơ chế thưởng-phạt hấp dẫn. Hãy sẵn sàng chinh phục vũ trụ và đối đầu với những con boss hùng mạnh!

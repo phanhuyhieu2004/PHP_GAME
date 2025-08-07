@@ -1,0 +1,9 @@
+# Ignore virtualenv files
+venv/
+*.pyc
+__pycache__/
+*.log
+
+# Ignore other temporary files (tuỳ chọn)
+*.tmp
+*.bak
